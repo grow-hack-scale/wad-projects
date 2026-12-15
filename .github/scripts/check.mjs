@@ -269,13 +269,20 @@ const versionCount = await checkSubmissions(all, tasksByProject);
 // 2. Markdown lint. The rules come from this folder, never from the pull request.
 const config = JSON.parse(await readFile(new URL("./markdownlint.json", import.meta.url), "utf8"));
 const texts = Object.fromEntries(await Promise.all(md.map(async (f) => [f, await readFile(path.join(root, f), "utf8")])));
-// Work sent in is written by people who never see a linter, so the rules about how a document must
-// open and repeat its headings are off for it; everything else applies.
+// Work sent in is written by people who never see a linter (often pasted into a plain text box), so
+// the rules about how a document must open and repeat its headings are off for it, and so are the
+// rules that only judge spacing and list or heading style: blank lines, spaces, indents, markers.
+const WORK_OFF = Object.fromEntries(
+  ["MD041", "MD024", "MD025", "MD026", "MD036", // how it opens, repeated headings, trailing punctuation
+   "MD003", "MD004", "MD005", "MD007", "MD009", "MD010", "MD012", "MD018", "MD019", "MD022", "MD023",
+   "MD027", "MD029", "MD030", "MD031", "MD032", "MD035", "MD037", "MD038", "MD039", "MD047", "MD049", "MD050", "MD058"]
+    .map((r) => [r, false]),
+);
 const isWork = (f) => f.split(path.sep)[2] === "tasks";
 const pick = (want) => Object.fromEntries(Object.entries(texts).filter(([f]) => isWork(f) === want));
 const linted = {
   ...(await lint({ strings: pick(false), config })),
-  ...(await lint({ strings: pick(true), config: { ...config, MD041: false, MD024: false, MD025: false, MD026: false, MD036: false } })),
+  ...(await lint({ strings: pick(true), config: { ...config, ...WORK_OFF } })),
 };
 for (const [file, results] of Object.entries(linted)) {
   for (const r of results) fail(file, `line ${r.lineNumber}: ${r.ruleNames[0]} ${r.ruleDescription}${r.errorDetail ? ` (${r.errorDetail})` : ""}`);

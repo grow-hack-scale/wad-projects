@@ -13,7 +13,7 @@ Every pull request runs four checks. They only read files. Nothing in a pull req
    - an image or PDF is 2 MB at most. Larger files and all video are linked from `evidence.md`, not committed;
    - no HTML in the text, and no file marked as a program.
 
-   Work sent in is linted like any other markdown, apart from the rules about how a document opens and repeats its headings.
+   Work sent in is linted more lightly: the rules about how a document opens, repeated headings, and spacing or list and heading style (blank lines, spaces, indents, markers) are off for it, because it is often pasted into a plain text box.
 
 Not checked yet: a fact sheet sent in as work isn't checked against the fact sheet format, because that format isn't in this repo.
 
