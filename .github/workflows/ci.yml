@@ -27,10 +27,13 @@ jobs:
         with:
           path: pr
           persist-credentials: false
+      # The base branch as it is now, not `base.sha`: GitHub keeps `base.sha` at the point the pull
+      # request's branch was cut, so a task branch opened before a check changed would be held to
+      # the old rules for good (wad-projects PR 6). Still the base branch, never the pull request.
       - name: Check out the base branch (the checks come from here)
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: ${{ github.event.pull_request.base.ref }}
           path: base
           persist-credentials: false
       - uses: actions/setup-node@v7
