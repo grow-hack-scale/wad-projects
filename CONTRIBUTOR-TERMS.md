@@ -2,7 +2,9 @@
 
 These are the terms for taking a seat on a We Are Distributed community project. They're short on purpose. You agree to them once, when you take your first seat.
 
-## It's voluntary
+## It's voluntary, and for adults
+
+You must be 18 or over to take a seat.
 
 You choose the work. Nobody assigns it to you, and you can leave a seat at any time.
 
@@ -33,10 +35,6 @@ You can use tools, AI included, but you check everything you send, and you don't
 Work that passes its review is published in a public GitHub repository, and stays in its history even if it's later removed.
 
 Every version is checked before that. We can hold, refuse or remove any work, and end a seat, when it breaks these terms or the community rules.
-
-## If you're under 18
-
-A parent or guardian must agree to these terms with you. Your name is never shown on your work and your record is never public.
 
 ## Changes and the law
 

@@ -40,7 +40,7 @@ Everything here can be read by anyone, so:
 
 ## Contributor terms and licence
 
-When you take your first seat you agree to the [contributor terms](CONTRIBUTOR-TERMS.md). In short: it's voluntary and unpaid, you keep the copyright in your work, and you give We Are Distributed a licence to use it.
+When you take your first seat you agree to the [contributor terms](CONTRIBUTOR-TERMS.md). In short: it's for people 18 or over, it's voluntary and unpaid, you keep the copyright in your work, and you give We Are Distributed a licence to use it.
 
 This repo is public to read, not to reuse: see the [licence](LICENSE). Your own work stays yours to use however you like.
 
